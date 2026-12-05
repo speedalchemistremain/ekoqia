@@ -1,0 +1,29 @@
+/*
+ * Copyright (C) 2026 The S4 project contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.s4.data.crypto
+
+/**
+ * Encryption + keyed-MAC over persisted protected values.
+ */
+interface PrefsCrypto {
+    fun encrypt(data: ByteArray, aad: ByteArray): Pair<ByteArray, ByteArray>
+    fun decrypt(ciphertext: ByteArray, iv: ByteArray, aad: ByteArray): ByteArray
+    fun hmac(data: ByteArray): ByteArray
+
+    /** Deletes the keys, so nothing they protected can be read again; false when they remain. */
+    fun deleteKeys(): Boolean = false
+}

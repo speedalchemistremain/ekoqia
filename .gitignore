@@ -1,0 +1,11 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+.*
+!.gitignore
+!.github
+!.vscode
+!.editorconfig
+
+local.properties
+**/build/
+*.iml
+skills-lock.json
